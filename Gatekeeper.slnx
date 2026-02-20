@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Gatekeeper.Cli/Gatekeeper.Cli.csproj" />
+    <Project Path="src/Gatekeeper.Core/Gatekeeper.Core.csproj" />
+    <Project Path="src/Gatekeeper.Infrastructure/Gatekeeper.Infrastructure.csproj" />
+    <Project Path="src/Gatekeeper.Server/Gatekeeper.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Gatekeeper.Conformance.Tests/Gatekeeper.Conformance.Tests.csproj" />
+    <Project Path="tests/Gatekeeper.Core.Tests/Gatekeeper.Core.Tests.csproj" />
+    <Project Path="tests/Gatekeeper.Infrastructure.Tests/Gatekeeper.Infrastructure.Tests.csproj" />
+    <Project Path="tests/Gatekeeper.Server.Tests/Gatekeeper.Server.Tests.csproj" />
+  </Folder>
+</Solution>

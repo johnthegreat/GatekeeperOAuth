@@ -1,0 +1,15 @@
+apiVersion: gatekeeper.gatekeeper.io/v1alpha1
+kind: GatekeeperClient
+metadata:
+  name: sample-client
+spec:
+  clientName: "Sample Application"
+  clientType: Confidential
+  requireClientSecret: true
+  requirePkce: false
+  allowedGrantTypes:
+    - authorization_code
+    - refresh_token
+  accessTokenLifetimeSeconds: 3600
+  description: "A sample OAuth client managed by Kubernetes"
+  secretRef: sample-client-credentials

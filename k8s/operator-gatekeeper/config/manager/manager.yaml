@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gatekeeper-operator-controller-manager
+  namespace: gatekeeper-operator-system
+  labels:
+    control-plane: controller-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+  template:
+    metadata:
+      labels:
+        control-plane: controller-manager
+    spec:
+      serviceAccountName: gatekeeper-operator-controller-manager
+      containers:
+        - name: manager
+          image: gatekeeper-operator:latest
+          args:
+            - --leader-elect
+          env:
+            - name: GATEKEEPER_API_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: gatekeeper-operator-config
+                  key: api-url
+            - name: GATEKEEPER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gatekeeper-operator-credentials
+                  key: api-key
+          ports:
+            - containerPort: 8080
+              name: metrics
+            - containerPort: 8081
+              name: health
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+      terminationGracePeriodSeconds: 10

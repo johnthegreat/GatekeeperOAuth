@@ -1,0 +1,119 @@
+apiVersion: operators.coreos.com/v1alpha1
+kind: ClusterServiceVersion
+metadata:
+  name: gatekeeper-operator.v0.1.0
+  namespace: placeholder
+  annotations:
+    alm-examples: |-
+      [
+        {
+          "apiVersion": "gatekeeper.gatekeeper.io/v1alpha1",
+          "kind": "GatekeeperClient",
+          "metadata": {"name": "example-client"},
+          "spec": {"clientName": "Example", "clientType": "Confidential"}
+        }
+      ]
+    capabilities: Basic Install
+    categories: Security
+    description: Manage Gatekeeper OAuth/OIDC resources via Kubernetes CRDs.
+spec:
+  displayName: Gatekeeper Operator
+  description: |
+    The Gatekeeper Operator manages OAuth 2.0 / OpenID Connect resources
+    in a Gatekeeper authorization server using Kubernetes custom resources.
+
+    ## Features
+    - Manage OAuth clients via GatekeeperClient CRD
+    - Manage users via GatekeeperUser CRD
+    - Manage realms via GatekeeperRealm CRD
+    - Manage identity providers via GatekeeperIdentityProvider CRD
+    - Automatic drift detection and reconciliation
+    - Client secrets stored in Kubernetes Secrets
+  maturity: alpha
+  version: 0.1.0
+  minKubeVersion: "1.25.0"
+  keywords:
+    - oauth
+    - oidc
+    - authentication
+    - authorization
+  maintainers:
+    - name: Gatekeeper Team
+      email: team@gatekeeper.io
+  provider:
+    name: Gatekeeper
+  installModes:
+    - type: OwnNamespace
+      supported: true
+    - type: SingleNamespace
+      supported: true
+    - type: MultiNamespace
+      supported: false
+    - type: AllNamespaces
+      supported: true
+  install:
+    strategy: deployment
+    spec:
+      deployments:
+        - name: gatekeeper-operator-controller-manager
+          spec:
+            replicas: 1
+            selector:
+              matchLabels:
+                control-plane: controller-manager
+            template:
+              metadata:
+                labels:
+                  control-plane: controller-manager
+              spec:
+                containers:
+                  - name: manager
+                    image: gatekeeper-operator:0.1.0
+                    args: ["--leader-elect"]
+                    resources:
+                      limits:
+                        cpu: 200m
+                        memory: 128Mi
+                      requests:
+                        cpu: 100m
+                        memory: 64Mi
+      permissions:
+        - serviceAccountName: gatekeeper-operator-controller-manager
+          rules:
+            - apiGroups: [""]
+              resources: ["configmaps"]
+              verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+            - apiGroups: ["coordination.k8s.io"]
+              resources: ["leases"]
+              verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+      clusterPermissions:
+        - serviceAccountName: gatekeeper-operator-controller-manager
+          rules:
+            - apiGroups: ["gatekeeper.gatekeeper.io"]
+              resources: ["*"]
+              verbs: ["*"]
+            - apiGroups: [""]
+              resources: ["secrets", "events"]
+              verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  customresourcedefinitions:
+    owned:
+      - name: gatekeeperclients.gatekeeper.gatekeeper.io
+        version: v1alpha1
+        kind: GatekeeperClient
+        displayName: Gatekeeper Client
+        description: An OAuth 2.0 client in the Gatekeeper authorization server.
+      - name: gatekeeperusers.gatekeeper.gatekeeper.io
+        version: v1alpha1
+        kind: GatekeeperUser
+        displayName: Gatekeeper User
+        description: A user in the Gatekeeper authorization server.
+      - name: gatekeeperrealms.gatekeeper.gatekeeper.io
+        version: v1alpha1
+        kind: GatekeeperRealm
+        displayName: Gatekeeper Realm
+        description: A realm (tenant) in the Gatekeeper authorization server.
+      - name: gatekeeperidentityproviders.gatekeeper.gatekeeper.io
+        version: v1alpha1
+        kind: GatekeeperIdentityProvider
+        displayName: Gatekeeper Identity Provider
+        description: An identity provider in the Gatekeeper authorization server.

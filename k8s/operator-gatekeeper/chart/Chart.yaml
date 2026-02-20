@@ -1,0 +1,13 @@
+apiVersion: v2
+name: gatekeeper-operator
+description: Kubernetes operator for managing Gatekeeper OAuth/OIDC resources
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - oauth
+  - oidc
+  - gatekeeper
+  - operator
+maintainers:
+  - name: Gatekeeper Team

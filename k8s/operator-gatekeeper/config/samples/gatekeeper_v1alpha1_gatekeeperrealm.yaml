@@ -1,0 +1,7 @@
+apiVersion: gatekeeper.gatekeeper.io/v1alpha1
+kind: GatekeeperRealm
+metadata:
+  name: sample-realm
+spec:
+  displayName: "Production Realm"
+  issuerUrl: "https://auth.example.com"

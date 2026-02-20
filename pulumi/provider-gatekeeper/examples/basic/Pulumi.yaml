@@ -1,0 +1,8 @@
+name: gatekeeper-basic-example
+runtime: nodejs
+description: Basic example of the Gatekeeper Pulumi provider
+config:
+  gatekeeper:apiUrl:
+    value: "https://auth.example.com"
+  gatekeeper:apiKey:
+    secret: true

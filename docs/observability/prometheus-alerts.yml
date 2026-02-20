@@ -1,0 +1,150 @@
+groups:
+  - name: gatekeeper_critical
+    interval: 30s
+    rules:
+      - alert: HighLoginFailureRate
+        expr: rate(gatekeeper_login_attempts_total{status="failed"}[5m]) > 10
+        for: 5m
+        labels:
+          severity: warning
+          component: authentication
+        annotations:
+          summary: "High login failure rate detected"
+          description: "Login failure rate is {{ $value }} failures/sec (threshold: 10/sec). Possible credential stuffing attack or user issues."
+
+      - alert: CriticalLoginFailureRate
+        expr: rate(gatekeeper_login_attempts_total{status="failed"}[5m]) > 50
+        for: 2m
+        labels:
+          severity: critical
+          component: authentication
+        annotations:
+          summary: "CRITICAL: Very high login failure rate"
+          description: "Login failure rate is {{ $value }} failures/sec (threshold: 50/sec). Likely credential stuffing attack in progress."
+
+      - alert: RefreshTokenReuseDetected
+        expr: increase(gatekeeper_refresh_token_reuse_total[5m]) > 0
+        labels:
+          severity: critical
+          component: tokens
+        annotations:
+          summary: "Refresh token reuse detected"
+          description: "{{ $value }} refresh token reuse attempts detected in last 5 minutes. Possible token theft."
+
+      - alert: HighAccountLockoutRate
+        expr: rate(gatekeeper_account_lockouts_total[10m]) > 5
+        for: 5m
+        labels:
+          severity: warning
+          component: authentication
+        annotations:
+          summary: "High account lockout rate"
+          description: "{{ $value }} account lockouts/min detected. Users may be experiencing login issues."
+
+      - alert: TokenIssuanceFailure
+        expr: rate(gatekeeper_token_errors_total[5m]) > 1
+        for: 5m
+        labels:
+          severity: critical
+          component: tokens
+        annotations:
+          summary: "Token issuance failures detected"
+          description: "{{ $value }} token errors/sec. Check signing key availability and database connectivity."
+
+      - alert: DatabaseConnectionFailure
+        expr: gatekeeper_database_connection_errors_total > 0
+        for: 1m
+        labels:
+          severity: critical
+          component: infrastructure
+        annotations:
+          summary: "Database connection failure"
+          description: "Cannot connect to PostgreSQL. Service degraded or unavailable."
+
+      - alert: RedisConnectionFailure
+        expr: gatekeeper_redis_connection_errors_total > 0
+        for: 2m
+        labels:
+          severity: warning
+          component: infrastructure
+        annotations:
+          summary: "Redis connection failure"
+          description: "Cannot connect to Redis. Token revocation may be delayed, rate limiting degraded."
+
+      - alert: HighMfaFailureRate
+        expr: rate(gatekeeper_mfa_challenges_total{status="failed"}[10m]) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+          component: authentication
+        annotations:
+          summary: "High MFA failure rate"
+          description: "{{ $value }} MFA failures/sec. Users may be having trouble with TOTP codes."
+
+      - alert: BreachedPasswordDetected
+        expr: increase(gatekeeper_breached_passwords_detected_total[1h]) > 5
+        for: 5m
+        labels:
+          severity: info
+          component: security
+        annotations:
+          summary: "Breached passwords detected"
+          description: "{{ $value }} users attempted to use breached passwords in last hour."
+
+      - alert: DeprecatedGrantUsage
+        expr: rate(gatekeeper_tokens_issued_total{deprecated="true"}[1h]) > 0
+        labels:
+          severity: warning
+          component: security
+        annotations:
+          summary: "Deprecated OAuth grant in use"
+          description: "Client using deprecated grant type (implicit/ROPC). Migration needed per OAuth 2.1."
+
+      - alert: SuspiciousLoginActivity
+        expr: rate(gatekeeper_suspicious_logins_total[10m]) > 2
+        for: 5m
+        labels:
+          severity: warning
+          component: security
+        annotations:
+          summary: "Suspicious login activity detected"
+          description: "{{ $value }} suspicious logins/min (impossible travel, new device). Review anomaly detection logs."
+
+      - alert: ServiceUnavailable
+        expr: up{job="gatekeeper"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: infrastructure
+        annotations:
+          summary: "Gatekeeper service down"
+          description: "Gatekeeper OAuth server is unreachable. Check pod/container status."
+
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          component: application
+        annotations:
+          summary: "High HTTP 5xx error rate"
+          description: "{{ $value | humanizePercentage }} of requests returning 5xx errors. Check application logs."
+
+      - alert: SlowResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2
+        for: 10m
+        labels:
+          severity: warning
+          component: performance
+        annotations:
+          summary: "Slow response times"
+          description: "95th percentile response time is {{ $value }}s (threshold: 2s). Performance degradation."
+
+      - alert: KeyRotationOverdue
+        expr: (time() - gatekeeper_signing_key_created_timestamp_seconds) > 7776000
+        labels:
+          severity: warning
+          component: security
+        annotations:
+          summary: "Signing key rotation overdue"
+          description: "Signing key is {{ $value | humanizeDuration }} old. Rotate keys per policy (90 days)."

@@ -1,0 +1,169 @@
+{
+  "dashboard": {
+    "id": null,
+    "uid": "gatekeeper-tokens",
+    "title": "Gatekeeper - Token Operations",
+    "tags": ["gatekeeper", "oauth", "tokens"],
+    "timezone": "browser",
+    "schemaVersion": 36,
+    "version": 0,
+    "refresh": "30s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Token Issuance Rate by Grant Type",
+        "type": "timeseries",
+        "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+        "targets": [
+          {
+            "expr": "rate(gatekeeper_tokens_issued_total{type=\"access_token\"}[5m])",
+            "legendFormat": "Access Tokens - {{grant_type}}",
+            "refId": "A"
+          },
+          {
+            "expr": "rate(gatekeeper_tokens_issued_total{type=\"refresh_token\"}[5m])",
+            "legendFormat": "Refresh Tokens",
+            "refId": "B"
+          },
+          {
+            "expr": "rate(gatekeeper_tokens_issued_total{type=\"id_token\"}[5m])",
+            "legendFormat": "ID Tokens",
+            "refId": "C"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "palette-classic" },
+            "custom": {
+              "axisLabel": "Tokens/s",
+              "axisPlacement": "auto"
+            },
+            "unit": "short"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "title": "Token Revocations",
+        "type": "timeseries",
+        "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+        "targets": [
+          {
+            "expr": "rate(gatekeeper_tokens_revoked_total[5m])",
+            "legendFormat": "Revocations/s",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "palette-classic" },
+            "custom": {
+              "axisLabel": "Revocations/s",
+              "axisPlacement": "auto"
+            },
+            "unit": "short"
+          }
+        }
+      },
+      {
+        "id": 3,
+        "title": "Refresh Token Reuse Attempts",
+        "type": "stat",
+        "gridPos": { "x": 0, "y": 8, "w": 6, "h": 4 },
+        "targets": [
+          {
+            "expr": "sum(increase(gatekeeper_refresh_token_reuse_total[1h]))",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "thresholds" },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                { "value": null, "color": "green" },
+                { "value": 1, "color": "yellow" },
+                { "value": 10, "color": "red" }
+              ]
+            },
+            "unit": "short"
+          }
+        }
+      },
+      {
+        "id": 4,
+        "title": "Token Introspections",
+        "type": "timeseries",
+        "gridPos": { "x": 6, "y": 8, "w": 12, "h": 8 },
+        "targets": [
+          {
+            "expr": "rate(gatekeeper_token_introspections_total{result=\"active\"}[5m])",
+            "legendFormat": "Active Tokens",
+            "refId": "A"
+          },
+          {
+            "expr": "rate(gatekeeper_token_introspections_total{result=\"inactive\"}[5m])",
+            "legendFormat": "Inactive Tokens",
+            "refId": "B"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "palette-classic" },
+            "custom": {
+              "axisLabel": "Introspections/s",
+              "axisPlacement": "auto"
+            },
+            "unit": "short"
+          }
+        }
+      },
+      {
+        "id": 5,
+        "title": "JWT vs Opaque Token Distribution",
+        "type": "piechart",
+        "gridPos": { "x": 18, "y": 8, "w": 6, "h": 8 },
+        "targets": [
+          {
+            "expr": "sum by (format) (increase(gatekeeper_tokens_issued_total{type=\"access_token\"}[1h]))",
+            "legendFormat": "{{format}}",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "palette-classic" },
+            "unit": "short"
+          }
+        }
+      },
+      {
+        "id": 6,
+        "title": "Deprecated Grant Usage (Security Alert)",
+        "type": "stat",
+        "gridPos": { "x": 0, "y": 16, "w": 12, "h": 4 },
+        "targets": [
+          {
+            "expr": "sum(increase(gatekeeper_tokens_issued_total{deprecated=\"true\"}[1h]))",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "thresholds" },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                { "value": null, "color": "green" },
+                { "value": 1, "color": "orange" },
+                { "value": 100, "color": "red" }
+              ]
+            },
+            "unit": "short"
+          }
+        }
+      }
+    ]
+  }
+}

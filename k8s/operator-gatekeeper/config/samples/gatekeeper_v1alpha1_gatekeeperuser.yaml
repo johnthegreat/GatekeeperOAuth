@@ -1,0 +1,9 @@
+apiVersion: gatekeeper.gatekeeper.io/v1alpha1
+kind: GatekeeperUser
+metadata:
+  name: sample-user
+spec:
+  username: "testuser"
+  email: "testuser@example.com"
+  displayName: "Test User"
+  passwordSecretRef: sample-user-password

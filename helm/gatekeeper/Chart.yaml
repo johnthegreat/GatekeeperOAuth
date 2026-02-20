@@ -1,0 +1,14 @@
+apiVersion: v2
+name: gatekeeper
+description: Gatekeeper OAuth/OIDC Server Helm Chart
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+maintainers:
+  - name: Gatekeeper Team
+keywords:
+  - oauth
+  - oidc
+  - identity
+  - authentication
+  - authorization

@@ -1,0 +1,11 @@
+apiVersion: gatekeeper.gatekeeper.io/v1alpha1
+kind: GatekeeperIdentityProvider
+metadata:
+  name: sample-google-idp
+spec:
+  name: google
+  displayName: "Google"
+  providerType: Google
+  isAutoLinkEnabled: true
+  configurationSecretRef: google-idp-config
+  claimMappings: '{"email": "email", "name": "name"}'

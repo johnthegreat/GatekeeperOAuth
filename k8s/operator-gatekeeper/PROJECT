@@ -1,0 +1,43 @@
+domain: gatekeeper.io
+layout:
+- go.kubebuilder.io/v4
+projectName: operator-gatekeeper
+repo: github.com/gatekeeper-oauth/operator-gatekeeper
+version: "3"
+resources:
+- api:
+    crdVersion: v1
+    namespaced: true
+  controller: true
+  domain: gatekeeper.io
+  group: gatekeeper
+  kind: GatekeeperClient
+  path: github.com/gatekeeper-oauth/operator-gatekeeper/api/v1alpha1
+  version: v1alpha1
+- api:
+    crdVersion: v1
+    namespaced: true
+  controller: true
+  domain: gatekeeper.io
+  group: gatekeeper
+  kind: GatekeeperUser
+  path: github.com/gatekeeper-oauth/operator-gatekeeper/api/v1alpha1
+  version: v1alpha1
+- api:
+    crdVersion: v1
+    namespaced: true
+  controller: true
+  domain: gatekeeper.io
+  group: gatekeeper
+  kind: GatekeeperRealm
+  path: github.com/gatekeeper-oauth/operator-gatekeeper/api/v1alpha1
+  version: v1alpha1
+- api:
+    crdVersion: v1
+    namespaced: true
+  controller: true
+  domain: gatekeeper.io
+  group: gatekeeper
+  kind: GatekeeperIdentityProvider
+  path: github.com/gatekeeper-oauth/operator-gatekeeper/api/v1alpha1
+  version: v1alpha1

@@ -1,0 +1,111 @@
+# Default values for gatekeeper.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 2
+
+image:
+  repository: gatekeeper
+  pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: latest
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # Annotations to add to the service account
+  annotations: {}
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: ""
+
+podAnnotations: {}
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # cert-manager.io/cluster-issuer: letsencrypt-prod
+  hosts:
+    - host: gatekeeper.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  #  - secretName: gatekeeper-tls
+  #    hosts:
+  #      - gatekeeper.local
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "250m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+  # targetMemoryUtilizationPercentage: 80
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# -- Pod anti-affinity (spreads replicas across nodes for HA)
+podAntiAffinity:
+  enabled: true
+
+# -- Pod Disruption Budget (ensures minimum availability during rollouts)
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+  # maxUnavailable: 1
+
+# -- Gatekeeper configuration
+postgresql:
+  # Connection string for PostgreSQL. Must be set.
+  connectionString: ""
+
+redis:
+  # Connection string for Redis. Must be set.
+  connectionString: ""
+
+security:
+  # Key encryption key (32-byte / 64 hex character). Must be set.
+  keyEncryptionKey: ""
+
+admin:
+  # Bootstrap admin API key. Must be set.
+  bootstrapApiKey: ""
+
+# -- Server configuration passed as non-secret environment variables
+server:
+  issuer: "https://gatekeeper.local"
+  accessTokenLifetimeMinutes: "5"
+  refreshTokenLifetimeHours: "24"
+  rateLimitRequestsPerMinute: "60"

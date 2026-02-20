@@ -1,0 +1,13 @@
+Gatekeeper Operator has been installed.
+
+1. Ensure your Gatekeeper API URL is configured:
+   API URL: {{ .Values.gatekeeper.apiUrl }}
+
+2. Apply sample resources:
+   kubectl apply -f https://raw.githubusercontent.com/gatekeeper-oauth/operator-gatekeeper/main/config/samples/
+
+3. Check operator status:
+   kubectl get pods -l control-plane=controller-manager -n {{ .Release.Namespace }}
+
+4. View managed resources:
+   kubectl get gatekeeperclients,gatekeeperusers,gatekeeperrealms,gatekeeperidentityproviders

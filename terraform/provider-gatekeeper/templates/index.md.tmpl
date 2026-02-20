@@ -1,0 +1,22 @@
+---
+page_title: "Gatekeeper Provider"
+description: |-
+  The Gatekeeper provider is used to manage OAuth 2.0 / OIDC resources in a Gatekeeper authorization server.
+---
+
+# Gatekeeper Provider
+
+The Gatekeeper provider allows you to manage resources in a [Gatekeeper](https://github.com/gatekeeper-oauth) OAuth 2.0 / OpenID Connect authorization server.
+
+## Example Usage
+
+{{ tffile "examples/provider/main.tf" }}
+
+## Authentication
+
+The provider requires an admin API key for authentication. You can set it via:
+
+- The `api_key` attribute in the provider block
+- The `GATEKEEPER_API_KEY` environment variable
+
+{{ .SchemaMarkdown | trimspace }}

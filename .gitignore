@@ -1,0 +1,90 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+## NuGet
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nupkg
+**/packages/*
+!**/packages/build/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio / JetBrains
+.vs/
+.vscode/
+.idea/
+*.resharper*
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+## Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+TestResult.xml
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Editor temps
+*.swp
+*.swo
+*~
+
+## Logs
+*.log
+
+## Secrets — never commit
+.env
+*.env
+appsettings.*.local.json
+
+## Claude Code
+.claude/
+
+## Docker
+docker-compose.override.yml
+
+## Go
+terraform/provider-gatekeeper/terraform-provider-gatekeeper
+k8s/operator-gatekeeper/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+## Node.js / TypeScript
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+## Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+crash.log
+
+## Kubernetes operator
+k8s/operator-gatekeeper/cover.out

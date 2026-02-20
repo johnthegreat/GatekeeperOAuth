@@ -1,0 +1,480 @@
+================================================================================
+FULL-FEATURED OAuth2/OIDC AAA SERVER — COMPLETE FEATURE LIST
+================================================================================
+Target audience: AI workers / LLM agents building an enterprise-grade
+Authentication, Authorization, and Accounting (AAA) platform comparable
+to Auth0, Keycloak, Authentik, Ory, or FusionAuth.
+================================================================================
+
+Features are sorted alphabetically within each domain category.
+
+
+── AUTHENTICATION ──────────────────────────────────────────────────────────────
+
+Account Linking (merge multiple identity sources into one user)
+Account Self-Service Deletion
+Adaptive Authentication (risk-based step-up)
+Backup/Recovery Codes Generation
+Biometric Authentication (WebAuthn/platform authenticators)
+Brute-Force Detection and Account Lockout
+Captcha Integration (reCAPTCHA, hCaptcha, Turnstile)
+Certificate-Based Authentication (X.509 / mTLS)
+Custom Authentication Flows (visual flow designer)
+Device Authorization Grant (RFC 8628 — TV/IoT login)
+Device Fingerprinting
+Device Trust / Device Posture Checks
+Email Magic Link Authentication
+Email OTP Authentication
+Email Verification (mandatory and optional modes)
+FIDO2/WebAuthn Passwordless Authentication
+Identifier-First Login Flow
+Impersonation / Act-As-User (admin-initiated)
+Kerberos Authentication
+LDAP Bind Authentication
+Login Hint Support
+Multi-Factor Authentication (MFA) — Enforced / Optional / Conditional
+MFA Challenge Selection (user picks preferred factor)
+MFA Grace Period / Remember Device
+MFA Recovery Flow
+OTP via Authenticator App (TOTP — RFC 6238)
+OTP via Hardware Token (HOTP — RFC 4226)
+OTP via SMS
+OTP via Voice Call
+Password Authentication (username + password)
+Password Confirmation on Sensitive Actions
+Passwordless Authentication (multiple methods)
+Passkey Support (synced and device-bound)
+Phone Number Verification
+Progressive Profiling (request missing attributes over time)
+Push Notification Authentication
+Re-Authentication / Step-Up Authentication
+Remember Me / Persistent Sessions
+Self-Service Password Reset
+Self-Service Account Recovery
+Sign-Up / Self-Registration
+Sign-Up Approval Workflow (admin or manager approval)
+Smart Card Authentication
+Social Login / Social Identity Providers
+SSO Session Management
+Username Enumeration Protection
+
+
+── AUTHORIZATION ────────────────────────────────────────────────────────────────
+
+API Resource Server Registration
+Attribute-Based Access Control (ABAC)
+Audience Restriction Enforcement
+Authorization Code Grant (RFC 6749)
+Authorization Code Grant with PKCE (RFC 7636)
+Authorization Policies (custom policy engine)
+Client Credentials Grant
+Consent Management (per-scope user consent)
+Consent Revocation
+Delegated Authorization (on-behalf-of flows)
+Dynamic Scope Resolution
+Fine-Grained Permissions / Entitlements
+Group-Based Access Control
+Hierarchical / Nested Group Support
+Implicit Grant (legacy support)
+JWT Authorization Grants (RFC 7523)
+OAuth 2.0 Token Exchange (RFC 8693)
+Organization / Multi-Tenant Authorization Policies
+Permission Evaluation API (real-time policy check endpoint)
+Policy-Based Access Control (PBAC)
+Pushed Authorization Requests (PAR — RFC 9126)
+Resource Owner Password Credentials Grant (legacy)
+Rich Authorization Requests (RAR — RFC 9396)
+Role-Based Access Control (RBAC)
+Role Hierarchies
+Scope-Based Access Control
+Token Introspection (RFC 7662)
+Transaction-Level Authorization
+UMA 2.0 (User-Managed Access)
+
+
+── TOKENS & CREDENTIALS ────────────────────────────────────────────────────────
+
+Access Token (opaque and JWT formats)
+Access Token Encryption (JWE)
+Audience-Restricted Tokens
+Client Assertion Authentication (private_key_jwt, client_secret_jwt)
+Client Secret Rotation
+Configurable Token Lifetimes (per-client, per-resource)
+Demonstrating Proof of Possession (DPoP — RFC 9449)
+ID Token Generation (OIDC)
+ID Token Encryption (JWE)
+JSON Web Key Set (JWKS) Endpoint
+JSON Web Key Set Rotation
+JWT Access Token Profile (RFC 9068)
+mTLS Certificate-Bound Access Tokens (RFC 8705)
+Pairwise Subject Identifiers
+Proof Key for Code Exchange (PKCE — RFC 7636)
+Refresh Token Generation
+Refresh Token Rotation
+Refresh Token Revocation
+Sender-Constrained Tokens
+Session Token / SSO Cookie Management
+Token Binding
+Token Claims Enrichment (custom claims from external sources)
+Token Claims Mapping / Custom Claims
+Token Exchange (RFC 8693)
+Token Revocation Endpoint (RFC 7009)
+Userinfo Endpoint (OIDC)
+
+
+── CLIENT / APPLICATION MANAGEMENT ─────────────────────────────────────────────
+
+Client Registration (manual admin)
+Confidential Client Support
+Dynamic Client Registration (RFC 7591)
+Dynamic Client Registration Management (RFC 7592)
+First-Party vs Third-Party Client Distinction
+Machine-to-Machine (M2M) Client Type
+Native / Mobile Application Client Type
+Public Client Support
+Redirect URI Validation (strict matching)
+Redirect URI Wildcard / Pattern Support
+Sector Identifier URI Validation
+Service Account per Client
+Single-Page Application (SPA) Client Type
+Software Statement Validation
+Wildcard / Pattern-Based Redirect URI
+
+
+── IDENTITY FEDERATION & PROVIDERS ─────────────────────────────────────────────
+
+Apple Sign-In
+Automated IdP Discovery (email domain → IdP routing)
+Azure AD / Entra ID Integration
+CAS Protocol Support
+Custom OAuth2/OIDC Provider (generic connector)
+Facebook Login
+GitHub Login
+GitLab Login
+Google Login
+Identity Brokering (proxy authentication to upstream IdPs)
+Identity Provider-Initiated SSO
+Just-In-Time (JIT) User Provisioning from IdPs
+LDAP / Active Directory Federation
+LinkedIn Login
+Microsoft Account Login
+OpenID Connect Discovery for Upstream IdPs
+SAML 2.0 Identity Provider Support
+SAML 2.0 Service Provider Support
+SAML Metadata Import/Export
+Slack Login
+Social Provider Mappers (attribute mapping from social profiles)
+Twitter/X Login
+WS-Federation Support
+
+
+── PROTOCOL SUPPORT ────────────────────────────────────────────────────────────
+
+CAS Protocol (Central Authentication Service)
+CIBA — Client-Initiated Backchannel Authentication (OIDC)
+Financial-Grade API (FAPI) 1.0 and 2.0 Compliance
+Mutual TLS (mTLS) for Client Authentication
+OAuth 2.0 (RFC 6749)
+OAuth 2.1 (draft standard compliance)
+OIDC Back-Channel Logout (RP-Initiated)
+OIDC Core 1.0
+OIDC Discovery / .well-known Configuration
+OIDC Dynamic Client Registration
+OIDC Front-Channel Logout
+OIDC Session Management
+OIDC Token Exchange
+RADIUS Protocol Support
+SAML 2.0
+SCIM 2.0 (System for Cross-Domain Identity Management)
+WS-Federation
+WS-Trust
+
+
+── MULTI-TENANCY & ORGANIZATIONS ───────────────────────────────────────────────
+
+Branded Login Pages per Tenant
+Custom Domain per Tenant
+Hierarchical Organization Structure
+Invitation-Based Tenant Onboarding
+Multi-Tenant Architecture (full data isolation)
+Organization API (CRUD)
+Organization-Level MFA Policies
+Organization-Level Password Policies
+Organization-Level Role Assignments
+Organization Membership Management
+Per-Tenant Identity Provider Configuration
+Tenant-Level Branding and Theming
+Tenant-Level Feature Flags
+
+
+── USER MANAGEMENT ─────────────────────────────────────────────────────────────
+
+Admin-Initiated Password Reset
+Attribute Schema Extension (custom user attributes)
+Bulk User Import (CSV, JSON, SCIM)
+Bulk User Export
+Custom User Profile Fields
+Directory Sync (AD/LDAP real-time sync)
+Group Management (CRUD)
+Group Membership Rules (dynamic groups)
+Inactive User Detection and Cleanup
+Linked Accounts View (per user)
+Managed Service Accounts
+Role Assignment (per user and per group)
+Self-Service Profile Management
+Session Listing and Revocation (per user)
+User Attribute Mapping (from any source)
+User Block / Suspend / Disable
+User Consent History
+User Credential Management (admin and self-service)
+User Lifecycle Management (create, activate, deactivate, delete)
+User Metadata (app_metadata / user_metadata)
+User Migration (lazy migration via custom DB)
+User Search (full-text and filtered)
+User Status Workflow (pending → active → suspended → deleted)
+
+
+── PASSWORD POLICY & CREDENTIAL MANAGEMENT ─────────────────────────────────────
+
+Bcrypt / Argon2 / Scrypt / PBKDF2 Hashing Support
+Breached Password Detection (HaveIBeenPwned integration)
+Configurable Hashing Algorithm and Cost Factor
+Custom Password Policy Rules
+Dictionary-Based Password Rejection
+Maximum Password Age / Forced Rotation
+Minimum Password Complexity Requirements
+Password History (prevent reuse of last N passwords)
+Password Strength Meter (client-side feedback)
+
+
+── SESSION MANAGEMENT ──────────────────────────────────────────────────────────
+
+Absolute Session Timeout
+Concurrent Session Limiting
+Configurable Session Lifetimes
+Device-Bound Sessions
+Idle Session Timeout
+Offline Session Support
+Session Clustering / Distributed Sessions
+Session Listing (admin and user self-service)
+Session Revocation (single session, all sessions, per-device)
+Session Storage Backends (in-memory, Redis, database)
+Sliding Session Expiry
+SSO Session Sharing Across Applications
+
+
+── CONSENT & PRIVACY ───────────────────────────────────────────────────────────
+
+Consent Prompt Customization
+Consent Record Storage and Audit
+Data Processing Agreement (DPA) Support
+Data Subject Access Request (DSAR) Automation
+GDPR Compliance Tooling
+HIPAA Compliance Mode
+Per-Scope Consent Granularity
+Privacy Policy Link per Client
+Right to Be Forgotten / Data Erasure
+Terms of Service Acceptance Tracking
+User Consent Revocation
+User Data Export (GDPR portability)
+
+
+── BRANDING & CUSTOMIZATION ────────────────────────────────────────────────────
+
+Custom CSS / Theme Editor
+Custom Domain / Vanity URL
+Custom Email Templates (HTML)
+Custom Error Pages
+Custom Login Page Templates
+Custom SMS Templates
+Dark Mode Support
+Embeddable Login Widget / SDK
+Full White-Labeling
+Hosted Login Page (Universal Login)
+Internationalization (i18n) / Multi-Language Support
+Localization of All User-Facing Strings
+Logo and Favicon Customization
+Per-Client Branding Overrides
+Redirect-Based Login (hosted) vs Embedded Login
+
+
+── EXTENSIBILITY & CUSTOMIZATION ───────────────────────────────────────────────
+
+Actions / Hooks (pre- and post-event)
+Custom Authentication Flow Steps
+Custom Claim Providers (external data enrichment)
+Custom Event Handlers (webhooks)
+Custom Identity Provider Connectors (plugin SDK)
+Custom MFA Provider Integration
+Custom Password Hashers / Validators
+Custom Token Mappers / Transformers
+Custom User Storage Providers (SPI)
+Expression Language for Policies (CEL, Rego, or custom)
+External HTTP Callouts during Auth Flows
+Form-Based Flow Customization (drag-and-drop)
+Groovy / JavaScript / Python Scripting in Flows
+Lambda / Serverless Trigger Integration
+Middleware / Pipeline Hooks
+OpenPolicy Agent (OPA) / Rego Integration
+Plugin / Extension Architecture
+Post-Login Action Scripts
+Pre-Registration Validation Hooks
+Rules Engine (if-then policy evaluation)
+Terraform Provider
+Webhook Event System (event catalog)
+
+
+── API & DEVELOPER EXPERIENCE ──────────────────────────────────────────────────
+
+Admin REST API (full CRUD for all entities)
+API Explorer / Interactive Documentation
+API Key Authentication (for M2M)
+API Rate Limiting
+API Versioning
+Client SDKs (JavaScript, Python, Go, Java, .NET, Ruby, PHP, Swift, Kotlin)
+CLI Tool for Administration
+Docker / Container Deployment
+Embedded Login Component Libraries (React, Vue, Angular)
+GraphQL API (optional)
+Helm Chart for Kubernetes
+Infrastructure-as-Code Support (Terraform, Pulumi, CloudFormation)
+Management API Scoped Permissions
+OpenAPI / Swagger Specification
+Postman Collection
+Rate Limiting per Client / per Endpoint
+SDK Auto-Generation from OpenAPI Spec
+Server-Side SDK for Token Verification
+
+
+── SECURITY ────────────────────────────────────────────────────────────────────
+
+Account Takeover Protection
+Anti-CSRF Token Enforcement
+Bot Detection / Bot Mitigation
+Certificate Pinning Support
+Content Security Policy (CSP) Headers
+CORS Configuration (per client and global)
+Credential Stuffing Detection
+Cross-Origin Isolation Support
+Cryptographic Key Management (HSM integration)
+DDoS Protection (rate limiting layer)
+Encrypted Data at Rest
+Encrypted Data in Transit (TLS 1.2+ enforcement)
+FIPS 140-2 Compliance Mode
+Header Hardening (HSTS, X-Frame-Options, etc.)
+IP Allowlisting / Denylisting
+IP-Based Rate Limiting
+Key Rotation (signing keys, encryption keys)
+Log Tamper Detection
+Mutual TLS (mTLS) Enforcement
+OWASP Top 10 Mitigations
+Phishing-Resistant Authentication Enforcement
+Secrets Management Integration (Vault, AWS Secrets Manager)
+Security Headers Enforcement
+Suspicious Activity Detection
+Threat Intelligence Feed Integration
+Token Replay Prevention
+Vulnerability Scanning Integration
+
+
+── AUDIT, LOGGING & ACCOUNTING ─────────────────────────────────────────────────
+
+Admin Action Audit Trail
+Audit Log Export (CSV, JSON, SIEM-compatible)
+Audit Log Retention Policies
+Audit Log Search and Filtering
+Authentication Event Logging
+Authorization Decision Logging
+Compliance Reporting (SOC 2, ISO 27001 evidence)
+Detailed Error Logging (with correlation IDs)
+Event Streaming to External Systems (Kafka, SNS, EventBridge)
+Failed Login Attempt Tracking
+Login / Logout Event History per User
+Real-Time Event Stream (SSE or WebSocket)
+SIEM Integration (Splunk, Datadog, Elastic, Sentinel)
+Structured Logging (JSON format)
+Syslog Forwarding
+Token Issuance Logging
+User Activity Timeline
+
+
+── MONITORING & OBSERVABILITY ──────────────────────────────────────────────────
+
+Alerting Rules (threshold-based)
+Custom Dashboard Support
+Distributed Tracing (OpenTelemetry)
+Grafana Dashboard Templates
+Health Check Endpoints (liveness, readiness)
+Metrics Export (Prometheus / StatsD / OpenTelemetry)
+Performance Monitoring (latency percentiles)
+Real-Time Active Session Count
+SLA / Uptime Monitoring
+System Status Page
+
+
+── ADMIN CONSOLE ───────────────────────────────────────────────────────────────
+
+Admin 2FA Enforcement
+Admin RBAC (role-based admin permissions)
+Admin SSO (log in to admin console via OIDC/SAML)
+Bulk Operations UI
+Client Management Dashboard
+Dashboard / Analytics Overview
+Delegated Administration (scoped admin roles)
+Event Viewer / Log Explorer
+Flow / Policy Visual Editor
+Import / Export Configuration (JSON / YAML)
+Realm / Tenant Management UI
+Theme Editor (WYSIWYG)
+User Management Console
+
+
+── DEPLOYMENT & OPERATIONS ─────────────────────────────────────────────────────
+
+Active-Active Clustering
+Auto-Scaling Support
+Backup and Restore
+Blue-Green / Canary Deployment Support
+Configuration as Code (YAML / JSON / HCL)
+Cross-Region Replication
+Database Backend Support (PostgreSQL, MySQL, CockroachDB, etc.)
+Docker Compose Support
+Environment Promotion (dev → staging → prod)
+Feature Flags (per-tenant and global)
+Graceful Shutdown / Drain Support
+High Availability (HA) Clustering
+Horizontal Scaling
+Hot Reloading of Configuration
+Kubernetes Operator
+Migration Tooling (from other IdPs)
+Multi-Region Deployment
+Offline / Air-Gapped Deployment
+Rolling Upgrades with Zero Downtime
+S3-Compatible Blob Storage for Assets
+Schema Migration / Database Versioning
+Self-Hosted / On-Premises Deployment
+SLA Guarantees (for managed/cloud offering)
+
+
+── INTEGRATION ECOSYSTEM ───────────────────────────────────────────────────────
+
+Application Gateway / Reverse Proxy Integration (Nginx, Envoy, Traefik)
+AWS Cognito Migration Path
+CI/CD Pipeline Integration (GitHub Actions, GitLab CI)
+Cloud IAM Integration (AWS IAM, GCP IAM, Azure RBAC)
+Email Provider Integration (SMTP, SendGrid, SES, Mailgun)
+HRIS Integration (Workday, BambooHR)
+Identity Governance and Administration (IGA) Integration
+Kong / API Gateway Plugin
+Kubernetes OIDC Integration (API server auth)
+LDAP / Active Directory Connector
+Notification Provider Integration (Twilio, SNS)
+SCIM Provisioning to Downstream Apps (outbound SCIM)
+Service Mesh Integration (Istio, Linkerd)
+SMS Gateway Integration (Twilio, Vonage, MessageBird)
+Zero Trust Network Integration (BeyondCorp, Zscaler)
+
+
+================================================================================
+END OF FEATURE LIST
+================================================================================

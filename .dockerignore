@@ -1,0 +1,16 @@
+**/.git
+**/.vs
+**/.vscode
+**/.idea
+**/bin
+**/obj
+**/node_modules
+**/*.user
+**/*.suo
+**/docker-compose.override.yml
+**/.env
+**/*.env
+**/docs
+**/tests
+**/.DS_Store
+**/Thumbs.db
